@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="An archive of Mike L's daily cybersecurity advice, with practical implementation guidance and ready-to-use AI prompts.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+  <title>Mike's Daily Cybersecurity Advice</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M32 9 51 17v15c0 12-9 20-19 24-10-4-19-12-19-24V17Z' fill='none' stroke='%235eead4' stroke-width='4'/%3E%3Cpath d='m23 32 6 6 13-14' fill='none' stroke='%235eead4' stroke-width='4'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --surface: #111c2e;
+      --surface-2: #0d1728;
+      --surface-3: #17263b;
+      --border: #2b3b52;
+      --text: #f8fafc;
+      --body: #dbe4f0;
+      --muted: #b4c2d4;
+      --accent: #5eead4;
+      --accent-soft: rgba(94, 234, 212, .10);
+      --radius: 16px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--body);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: #a7f3d0; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #fde68a; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .skip { position: absolute; left: 12px; top: -80px; z-index: 10; background: var(--accent); color: #08231f; padding: 8px 14px; border-radius: 8px; }
+    .skip:focus { top: 12px; }
+    .topbar { border-bottom: 1px solid var(--border); background: rgba(11,18,32,.9); }
+    .topbar .wrap { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: .95rem; }
+    .brand svg { width: 30px; height: 30px; color: var(--accent); flex: none; }
+    .topbar nav a { color: var(--body); font-size: .9rem; text-decoration: none; }
+    .hero {
+      background:
+        radial-gradient(ellipse at 85% 0%, rgba(45,212,191,.13), transparent 55%),
+        linear-gradient(180deg, #0e192b 0%, var(--bg) 100%);
+      padding: 62px 0 30px;
+    }
+    .eyebrow { margin: 0 0 16px; color: var(--accent); font: 650 .78rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; max-width: 850px; color: var(--text); font-size: clamp(2.35rem, 5.6vw, 4.4rem); line-height: 1.04; letter-spacing: -.045em; font-weight: 750; }
+    .subtitle { max-width: 720px; margin: 22px 0 0; color: var(--body); font-size: 1.13rem; }
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: 34px 0 26px; }
+    .stat { background: rgba(17,28,46,.85); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; min-width: 0; }
+    .stat-label { display: block; color: var(--muted); font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+    .stat-value { display: block; margin-top: 4px; color: var(--text); font-weight: 650; font-size: 1.15rem; overflow-wrap: anywhere; }
+    #day-count { color: var(--accent); font-size: 1.65rem; line-height: 1.2; }
+    .filters { padding: 0 0 12px; }
+    label.search-label { display: block; color: var(--text); font-size: .9rem; font-weight: 600; margin-bottom: 8px; }
+    .search-box { position: relative; display: flex; align-items: center; }
+    .search-box svg { position: absolute; left: 16px; width: 21px; height: 21px; color: var(--muted); pointer-events: none; }
+    input[type=search] { width: 100%; min-height: 54px; border: 1px solid #465975; border-radius: 12px; background: var(--surface); color: var(--text); padding: 12px 16px 12px 48px; }
+    input::placeholder { color: #a8b7ca; opacity: 1; }
+    .filter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin: 12px 0 24px; }
+    .topics { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip, .tag {
+      border: 1px solid var(--border); background: var(--surface); color: var(--body);
+      border-radius: 999px; padding: 5px 12px; font-size: .82rem; line-height: 1.4;
+    }
+    .chip[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .chip:hover, .tag:hover { border-color: var(--accent); color: var(--accent); }
+    #results { margin: 0; color: var(--muted); font-size: .88rem; }
+    .feed { display: grid; gap: 32px; padding-bottom: 48px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; scroll-margin-top: 20px; min-width: 0; }
+    .card-head { padding: 30px 32px 24px; }
+    .meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    .day { background: var(--accent); color: #08231f; border-radius: 6px; padding: 3px 10px; font: 750 .8rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+    .date { color: var(--muted); font-size: .92rem; }
+    h2 { margin: 0; color: var(--text); font-size: clamp(1.7rem, 3.5vw, 2.45rem); line-height: 1.15; letter-spacing: -.03em; overflow-wrap: anywhere; }
+    .tags { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 16px; }
+    .tag { background: var(--surface-2); padding: 3px 10px; }
+    .original { margin: 0 32px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 10px; background: var(--surface-2); padding: 20px 22px; }
+    .section-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .section-label { margin: 0; color: var(--text); font-size: .9rem; font-weight: 700; }
+    blockquote { margin: 14px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); font-size: 1.02rem; }
+    .view-link { font-size: .88rem; font-weight: 650; white-space: nowrap; }
+    .implementation { padding: 30px 32px 32px; }
+    h3 { margin: 0 0 20px; color: var(--text); font-size: 1.45rem; letter-spacing: -.02em; line-height: 1.25; }
+    h4 { margin: 0 0 10px; color: var(--text); font-size: 1rem; line-height: 1.4; }
+    p { margin: 0 0 12px; }
+    .subsection + .subsection { margin-top: 30px; }
+    .tools { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+    .tools.count-1 { grid-template-columns: 1fr; }
+    .tools.count-2 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .tool { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 20px; min-width: 0; font-size: .92rem; overflow-wrap: anywhere; }
+    .tool h5 { margin: 0 0 5px; color: var(--text); font-size: 1.05rem; line-height: 1.35; }
+    .best { color: var(--accent); font-size: .83rem; font-weight: 600; margin-bottom: 12px; }
+    ul, ol { margin: 0; padding-left: 1.3rem; }
+    li + li { margin-top: 9px; }
+    li::marker { color: var(--accent); }
+    .tool ul { margin-top: 12px; color: var(--body); }
+    .tool .official { display: inline-block; margin-top: 14px; font-size: .86rem; }
+    .setup { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .panel { border: 1px solid var(--border); border-radius: 12px; padding: 22px; min-width: 0; overflow-wrap: anywhere; }
+    .panel ol, .panel ul { padding-left: 1.35rem; font-size: .95rem; }
+    .panel li { padding-left: 4px; }
+    .panel li + li { margin-top: 14px; }
+    .prompt { margin: 0 32px 32px; padding: 24px; border: 1px solid #28665f; border-radius: 12px; background: linear-gradient(135deg, rgba(45,212,191,.08), rgba(13,23,40,.6)); }
+    .prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .prompt h3 { margin: 0; font-size: 1.2rem; }
+    .prompt-help { color: var(--muted); font-size: .9rem; margin: 6px 0 16px; }
+    pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: .88rem/1.7 var(--mono); color: #ecfeff; background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 18px; }
+    .copy { flex: none; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: #08231f; padding: 8px 14px; font-size: .88rem; font-weight: 700; min-width: 116px; }
+    .copy:hover { background: #a7f3d0; }
+    .copy-status { color: #fde68a; font-size: .88rem; margin: 8px 0 0; }
+    .state { text-align: center; padding: 44px 20px; background: var(--surface); border: 1px dashed #465975; border-radius: 12px; color: var(--body); }
+    .secondary { border: 1px solid #465975; background: var(--surface-3); color: var(--text); border-radius: 8px; padding: 8px 14px; }
+    footer { border-top: 1px solid var(--border); padding: 24px 0 36px; color: var(--muted); font-size: .86rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+    footer p { margin: 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 850px) {
+      .tools, .tools.count-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: calc(100% - 28px); }
+      .hero { padding: 36px 0 22px; }
+      .subtitle { font-size: 1rem; }
+      .stats { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 24px; }
+      .stat { padding: 12px 14px; }
+      .stat-value { font-size: .98rem; }
+      .stat:last-child { grid-column: 1 / -1; }
+      .card-head { padding: 22px 18px 18px; }
+      .original { margin: 0 18px; padding: 16px; }
+      .implementation { padding: 24px 18px; }
+      .setup { grid-template-columns: 1fr; }
+      .panel { padding: 17px; }
+      .prompt { margin: 0 18px 18px; padding: 16px; }
+      .prompt-head { align-items: flex-start; flex-wrap: wrap; }
+      pre { padding: 14px; font-size: .82rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#archive">Skip to advice</a>
+  <div class="topbar">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>
+        Daily Security Archive
+      </a>
+      <nav aria-label="Source"><a id="profile-link" href="https://x.com/mlosap" target="_blank" rel="noopener noreferrer">@mlosap on X ↗</a></nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Practical security, one day at a time</p>
+      <h1>Mike's Daily Cybersecurity Advice</h1>
+      <p class="subtitle">Daily advice from Mike L (<a id="subtitle-profile" href="https://x.com/mlosap" target="_blank" rel="noopener noreferrer">@mlosap</a>), with context and steps to put it into practice. Start with <a id="intro-link" href="https://x.com/mlosap/status/2137968822795550999" target="_blank" rel="noopener noreferrer">Mike's introductory post ↗</a>.</p>
+      <div class="stats">
+        <div class="stat"><span class="stat-label">Days recorded</span><span class="stat-value" id="day-count">—</span></div>
+        <div class="stat"><span class="stat-label">Last updated</span><span class="stat-value"><time id="last-updated">Loading…</time></span></div>
+        <div class="stat"><span class="stat-label">Last checked</span><span class="stat-value"><time id="last-checked">Loading…</time></span></div>
+      </div>
+      <div class="filters" role="search">
+        <label class="search-label" for="search">Search the archive</label>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="search" type="search" placeholder="Search advice, implementation tips, or topics…" autocomplete="off">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="archive" tabindex="-1">
+    <div class="filter-row">
+      <div class="topics" id="topics" aria-label="Filter by topic"></div>
+      <p id="results" role="status" aria-live="polite"></p>
+    </div>
+    <section class="feed" id="feed" aria-label="Daily advice" aria-live="polite">
+      <div class="state">Loading advice…</div>
+    </section>
+    <noscript><p class="state">Please enable JavaScript to read the archive, or view the <a href="./data/advice.json">advice data</a>.</p></noscript>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Unofficial archive. Original advice belongs to Mike L. Implementation guidance and prompts are added by this archive.</p>
+      <p>Dates and times are shown in Toronto time (ET).</p>
+    </div>
+  </footer>
+  <div class="sr-only" id="announcer" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    "use strict";
+    const $ = id => document.getElementById(id);
+    const search = $("search");
+    const feed = $("feed");
+    let entries = [];
+    let activeTag = "";
+    let snapshot = "";
+    let loading = false;
+
+    // On a separate static host, read the public repository so daily GitHub
+    // updates appear without a redeploy. Leave empty for same-origin-only data.
+    const FALLBACK_DATA_URL = "";
+
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined && text !== null) node.textContent = String(text);
+      return node;
+    }
+
+    function safeUrl(value) {
+      try {
+        const url = new URL(value, window.location.href);
+        return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
+      } catch { return null; }
+    }
+
+    function link(text, value, className) {
+      const url = safeUrl(value);
+      if (!url) return el("span", className, text);
+      const a = el("a", className, text);
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      return a;
+    }
+
+    function setLink(id, value) {
+      const url = safeUrl(value);
+      if (url) $(id).href = url;
+    }
+
+    function array(value) { return Array.isArray(value) ? value : []; }
+
+    function formatTimestamp(node, value) {
+      const date = new Date(value);
+      if (!value || Number.isNaN(date.getTime())) {
+        node.textContent = "—";
+        node.removeAttribute("datetime");
+        return;
+      }
+      node.dateTime = value;
+      node.textContent = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Toronto", month: "short", day: "numeric", year: "numeric",
+        hour: "numeric", minute: "2-digit", timeZoneName: "short"
+      }).format(date);
+    }
+
+    function formatDate(value) {
+      if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return value || "";
+      const date = new Date(value + "T12:00:00Z");
+      if (Number.isNaN(date.getTime())) return value;
+      return new Intl.DateTimeFormat("en-US", {
+        timeZone: "UTC", weekday: "long", month: "long", day: "numeric", year: "numeric"
+      }).format(date);
+    }
+
+    function flatten(value) {
+      if (value === null || value === undefined) return "";
+      if (Array.isArray(value)) return value.map(flatten).join(" ");
+      if (typeof value === "object") return Object.values(value).map(flatten).join(" ");
+      return String(value);
+    }
+
+    function list(items, ordered) {
+      const node = el(ordered ? "ol" : "ul");
+      for (const item of array(items)) node.append(el("li", "", item));
+      return node;
+    }
+
+    function subsection(title, content) {
+      const section = el("section", "subsection");
+      section.append(el("h4", "", title), content);
+      return section;
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch { /* Try the fallback below. */ }
+      }
+      const previous = document.activeElement;
+      const area = el("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.append(area);
+      area.select();
+      let copied = false;
+      try { copied = document.execCommand("copy"); } catch { copied = false; }
+      area.remove();
+      if (previous && previous.focus) previous.focus();
+      return copied;
+    }
+
+    function renderEntry(entry) {
+      const card = el("article", "card");
+      card.id = "day-" + entry.day;
+
+      const head = el("div", "card-head");
+      const meta = el("div", "meta");
+      meta.append(el("span", "day", "Day " + entry.day));
+      const time = el("time", "date", formatDate(entry.date));
+      time.dateTime = entry.date || "";
+      meta.append(time);
+      head.append(meta, el("h2", "", entry.title));
+
+      const tags = el("div", "tags");
+      for (const tag of array(entry.tags)) {
+        const button = el("button", "tag", tag);
+        button.type = "button";
+        button.title = "Filter by " + tag;
+        button.addEventListener("click", () => {
+          activeTag = activeTag === tag ? "" : tag;
+          renderTopics();
+          renderFeed();
+          search.focus({ preventScroll: true });
+          $("archive").scrollIntoView({ block: "start" });
+        });
+        tags.append(button);
+      }
+      if (tags.childElementCount) head.append(tags);
+      card.append(head);
+
+      const original = el("figure", "original");
+      const originalTop = el("div", "section-top");
+      originalTop.append(
+        el("figcaption", "section-label", "Mike's original post"),
+        link("View on X ↗", entry.postUrl, "view-link")
+      );
+      original.append(originalTop, el("blockquote", "", entry.originalText));
+      card.append(original);
+
+      const impl = entry.implementation || {};
+      const implementation = el("section", "implementation");
+      implementation.append(el("h3", "", "How to Implement & Use It"));
+      if (impl.whyItMatters) {
+        implementation.append(subsection("Why it matters", el("p", "", impl.whyItMatters)));
+      }
+      const tools = array(impl.tools);
+      if (tools.length) {
+        const grid = el("div", "tools count-" + tools.length);
+        for (const tool of tools) {
+          const box = el("div", "tool");
+          box.append(el("h5", "", tool.name));
+          if (tool.bestFor) box.append(el("p", "best", "Best for: " + tool.bestFor));
+          if (tool.description) box.append(el("p", "", tool.description));
+          if (array(tool.details).length) box.append(list(tool.details, false));
+          if (tool.url && safeUrl(tool.url)) box.append(link("Official website ↗", tool.url, "official"));
+          grid.append(box);
+        }
+        implementation.append(subsection("Tools & options", grid));
+      }
+
+      const setup = el("div", "setup");
+      for (const [title, steps] of [
+        ["For individuals & home", impl.homeSteps],
+        ["For small businesses & teams", impl.businessSteps]
+      ]) {
+        if (array(steps).length) {
+          const panel = el("div", "panel");
+          panel.append(el("h5", "", title), list(steps, true));
+          panel.firstChild.style.cssText = "margin:0 0 16px;color:var(--text);font-size:1rem";
+          setup.append(panel);
+        }
+      }
+      if (setup.childElementCount) implementation.append(subsection("Step-by-step setup", setup));
+      if (array(impl.loggingAndVerification).length) {
+        const panel = el("div", "panel");
+        panel.append(list(impl.loggingAndVerification, false));
+        implementation.append(subsection("Logging & verification", panel));
+      }
+      card.append(implementation);
+
+      if (typeof entry.suggestedPrompt === "string" && entry.suggestedPrompt.trim() !== "") {
+        const prompt = el("section", "prompt");
+        const promptHead = el("div", "prompt-head");
+        const button = el("button", "copy", "Copy Prompt");
+        button.type = "button";
+        button.setAttribute("aria-label", "Copy prompt for Day " + entry.day + ": " + entry.title);
+        const status = el("p", "copy-status");
+        status.hidden = true;
+        let timer;
+        button.addEventListener("click", async () => {
+          clearTimeout(timer);
+          const copied = await copyText(entry.suggestedPrompt);
+          if (copied) {
+            button.textContent = "Copied!";
+            status.hidden = true;
+            $("announcer").textContent = "Prompt copied to clipboard.";
+          } else {
+            button.textContent = "Copy failed";
+            status.textContent = "Couldn't copy automatically. Select the prompt text and copy it manually.";
+            status.hidden = false;
+            $("announcer").textContent = status.textContent;
+          }
+          timer = setTimeout(() => {
+            button.textContent = "Copy Prompt";
+            $("announcer").textContent = "";
+          }, 2200);
+        });
+        promptHead.append(el("h3", "", "Suggested Prompt"), button);
+        const pre = el("pre");
+        pre.append(el("code", "", entry.suggestedPrompt));
+        prompt.append(
+          promptHead,
+          el("p", "prompt-help", "Send this to an AI assistant to adapt today's advice to your own setup."),
+          pre,
+          status
+        );
+        card.append(prompt);
+      }
+      return card;
+    }
+
+    function renderTopics() {
+      const topics = $("topics");
+      topics.replaceChildren();
+      const unique = [...new Set(entries.flatMap(entry => array(entry.tags)))];
+      if (activeTag && !unique.includes(activeTag)) activeTag = "";
+      if (!unique.length) return;
+      for (const tag of ["", ...unique]) {
+        const button = el("button", "chip", tag || "All topics");
+        button.type = "button";
+        button.setAttribute("aria-pressed", String(activeTag === tag));
+        button.addEventListener("click", () => {
+          activeTag = tag;
+          renderTopics();
+          renderFeed();
+          const buttons = [...$("topics").children];
+          const index = ["", ...unique].indexOf(tag);
+          if (buttons[index]) buttons[index].focus();
+        });
+        topics.append(button);
+      }
+    }
+
+    function renderFeed() {
+      const terms = search.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+      const visible = entries.filter(entry => {
+        if (activeTag && !array(entry.tags).includes(activeTag)) return false;
+        const haystack = [
+          entry.title, entry.originalText, flatten(entry.implementation),
+          array(entry.tags).join(" ")
+        ].filter(Boolean).join(" ").toLocaleLowerCase();
+        return terms.every(term => haystack.includes(term));
+      });
+      feed.replaceChildren(...visible.map(renderEntry));
+      $("results").textContent = "Showing " + visible.length + " of " + entries.length +
+        (entries.length === 1 ? " entry" : " entries");
+      if (!visible.length) {
+        const state = el("div", "state");
+        state.append(el("p", "", entries.length ? "No advice matches your search." : "No advice has been recorded yet."));
+        if (entries.length) {
+          const clear = el("button", "secondary", "Clear filters");
+          clear.type = "button";
+          clear.addEventListener("click", () => {
+            search.value = "";
+            activeTag = "";
+            renderTopics();
+            renderFeed();
+            search.focus();
+          });
+          state.append(clear);
+        }
+        feed.append(state);
+      }
+    }
+
+    async function fetchData(base) {
+      const response = await fetch(base + "?v=" + Date.now(), { cache: "no-store" });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const data = await response.json();
+      if (!data || !Array.isArray(data.entries)) throw new Error("Invalid advice data");
+      return data;
+    }
+
+    async function loadData(background = false) {
+      if (loading) return;
+      loading = true;
+      try {
+        let data;
+        if (FALLBACK_DATA_URL && location.hostname.endsWith(".netlify.app")) {
+          try { data = await fetchData(FALLBACK_DATA_URL); }
+          catch { data = await fetchData("./data/advice.json"); }
+        } else {
+          data = await fetchData("./data/advice.json");
+        }
+        const next = JSON.stringify(data);
+        if (next === snapshot) return;
+        const meta = data.metadata || data;
+        entries = data.entries.filter(entry => entry && typeof entry === "object").slice().sort((a, b) => {
+          const byDate = String(b.date || "").localeCompare(String(a.date || ""));
+          if (byDate) return byDate;
+          const byTime = (Date.parse(b.postedAt) || 0) - (Date.parse(a.postedAt) || 0);
+          return byTime || (Number(b.day) - Number(a.day));
+        });
+        $("day-count").textContent = String(new Set(entries.map(entry => entry.date || ("day-" + entry.day))).size);
+        formatTimestamp($("last-updated"), meta.lastUpdatedAt);
+        formatTimestamp($("last-checked"), meta.lastCheckedAt);
+        if (meta.introPostUrl) setLink("intro-link", meta.introPostUrl);
+        if (meta.sourceHandle && /^[A-Za-z0-9_]{1,15}$/.test(meta.sourceHandle)) {
+          for (const id of ["profile-link", "subtitle-profile"]) setLink(id, "https://x.com/" + meta.sourceHandle);
+          $("profile-link").textContent = "@" + meta.sourceHandle + " on X ↗";
+          $("subtitle-profile").textContent = "@" + meta.sourceHandle;
+        }
+        snapshot = next;
+        renderTopics();
+        renderFeed();
+      } catch (error) {
+        if (!background || !snapshot) {
+          const state = el("div", "state");
+          state.append(el("p", "", "The advice archive couldn't be loaded. Please try again."));
+          const retry = el("button", "secondary", "Try again");
+          retry.type = "button";
+          retry.addEventListener("click", () => loadData());
+          state.append(retry);
+          feed.replaceChildren(state);
+          $("results").textContent = "";
+        }
+      } finally {
+        loading = false;
+      }
+    }
+
+    search.addEventListener("input", renderFeed);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") loadData(true);
+    });
+    setInterval(() => {
+      if (document.visibilityState === "visible") loadData(true);
+    }, 5 * 60 * 1000);
+    loadData();
+  })();
+  </script>
+</body>
+</html>

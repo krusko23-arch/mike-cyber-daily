@@ -1,0 +1,89 @@
+{
+  "metadata": {
+    "lastCheckedAt": "2026-12-30T07:47:07.737Z",
+    "lastUpdatedAt": "2026-12-30T07:47:07.737Z",
+    "sourceHandle": "mlosap",
+    "sourceUserId": "158848552",
+    "introPostUrl": "https://x.com/mlosap/status/2137968822795550999"
+  },
+  "entries": [
+    {
+      "day": 1,
+      "date": "2026-12-29",
+      "postedAt": "2026-12-29T17:49:46.000Z",
+      "postId": "2137969340271989192",
+      "postUrl": "https://x.com/mlosap/status/2137969340271989192",
+      "authorId": "158848552",
+      "title": "Filter Your DNS",
+      "tags": [
+        "DNS filtering",
+        "Network security",
+        "Phishing",
+        "Malware",
+        "Logging"
+      ],
+      "originalText": "2/2\n\nToday - Filter your DNS. \nCisco Umbrella / OpenDNS\nNextdNS \nQuad9\n\nIts easy to set up and distupts SO much. Easily best value for your buck... Buy the subscription, flip on the security features, ingest logs and profit.",
+      "implementation": {
+        "whyItMatters": "Most devices ask DNS to translate a domain name into an IP address before connecting. A filtering resolver refuses lookups for known phishing sites, malware downloads, and command-and-control servers, often stopping the connection before it starts. Setting it on your router also protects smart TVs, cameras, and other devices that can't run security software. DNS filtering is one layer of defense: it won't stop every attack, such as a connection made directly to an IP address or a phishing page hosted on an otherwise trusted domain, so keep devices patched and use endpoint protection and multi-factor authentication.",
+        "tools": [
+          {
+            "name": "Cisco Umbrella / OpenDNS",
+            "bestFor": "Businesses, enterprises, and multiple locations",
+            "url": "https://umbrella.cisco.com/",
+            "description": "Cisco Umbrella centrally applies DNS security policies to networks, sites, users, and devices. Its roaming client, deployed through Cisco Secure Client, keeps laptops protected away from the office. Paid plans add reporting and log exports for security monitoring.",
+            "details": [
+              "OpenDNS Home is Cisco's consumer service, with basic phishing protection and optional content filtering. Configure it through an OpenDNS dashboard account and register your network's public IP.",
+              "Both OpenDNS and Umbrella use 208.67.222.222 and 208.67.220.220 for standard DNS.",
+              "Choose Umbrella when you need different policies for different offices or groups, centralized device management, and SIEM integration. OpenDNS Home is much simpler and is not a substitute for Umbrella."
+            ]
+          },
+          {
+            "name": "NextDNS",
+            "bestFor": "Individuals, households, and small teams",
+            "url": "https://nextdns.io/",
+            "description": "An all-around option with granular security settings, quick encrypted DNS setup, and detailed analytics. Each configuration has its own ID, which you can deploy as a DNS-over-HTTPS (DoH) or DNS-over-TLS (DoT) profile.",
+            "details": [
+              "Security toggles include threat intelligence feeds, blocking newly registered domains (NRDs), cryptojacking protection, DNS rebinding protection, and typosquatting protection. Check the block reasons in the logs when tuning them.",
+              "Setup page provides https://dns.nextdns.io/YOUR_PROFILE_ID for DoH and YOUR_PROFILE_ID.dns.nextdns.io for DoT, plus downloadable Apple configuration profiles.",
+              "Turn on logging and choose a retention period and storage location. Download logs or retrieve them through the NextDNS API for review or ingestion into another tool.",
+              "The free tier has a monthly query allowance; consider a paid plan for a household or team with heavier usage."
+            ]
+          },
+          {
+            "name": "Quad9",
+            "bestFor": "Anyone who wants free protection in a few minutes",
+            "url": "https://www.quad9.net/",
+            "description": "A free, nonprofit recursive DNS resolver that blocks malicious domains using threat intelligence from multiple providers. It does not record users' IP addresses and requires no account.",
+            "details": [
+              "Use 9.9.9.9 and 149.112.112.112. IPv6: 2620:fe::fe and 2620:fe::9. These secured addresses also validate DNSSEC.",
+              "Encrypted DNS: use dns.quad9.net for DoT or https://dns.quad9.net/dns-query for DoH.",
+              "Trade-off: no per-user dashboard, custom allowlists, category controls, or customer-accessible query logs. If you need those, log locally at your router or DNS forwarder, or choose NextDNS or Umbrella."
+            ]
+          }
+        ],
+        "homeSteps": [
+          "Pick a provider and enable security features. Quad9 is the quickest free start; NextDNS is a good choice if you want controls and logs. For a configurable provider, enable threat intelligence, malware, and phishing blocks first, then newly registered domain and cryptojacking blocks where available. Write down your current DNS settings so you can roll back.",
+          "Configure your router or DHCP server for whole-network coverage. Set the router's DNS forwarders, or the DNS servers it hands out through DHCP, to your chosen provider. Use only resolvers from the same provider and policy for both primary and secondary DNS; adding an unfiltered ISP resolver lets some queries bypass filtering. Apply matching IPv6 DNS settings, reconnect devices, and make sure local device names still resolve.",
+          "Install encrypted DNS on laptops and phones for protection away from home. On Android 9 and later, open Settings → Network & internet → Private DNS and enter the provider's DoT hostname. On iPhone, iPad, and Mac, install the provider's DNS configuration profile or app. On Windows 11, configure DNS and enable encryption where supported. Check your browser's secure DNS setting too, so it doesn't quietly use a different provider.",
+          "Enable logging and review blocked domains weekly. In NextDNS, open Settings and enable logs; give your devices recognizable names. Quad9 won't provide a dashboard, so use local router or resolver logs if you need them. Look for repeated blocks from the same device, especially when no one is using it."
+        ],
+        "businessSteps": [
+          "Choose the service and define a baseline policy. Use Cisco Umbrella for multiple sites or larger organizations, or NextDNS for a smaller team. Create separate policies for staff, servers, guest Wi-Fi, and IoT devices as needed. Enable malware, phishing, command-and-control, newly registered domain, and cryptojacking protections supported by your plan. Tell employees what DNS data is collected and who can see it.",
+          "Run a pilot before a full rollout. Apply the policy to a small group for several days, test business applications, VPNs, printers, and internal domains, and record any false positives. Allow only the specific domain that was verified as legitimate, and document who approved the exception.",
+          "Roll out at each site's router, firewall, or DHCP server. Forward external queries through the filtering service. Keep internal DNS servers for Active Directory and private zones, and configure those servers to forward external lookups to the filtering provider. Cover both IPv4 and IPv6.",
+          "Deploy encrypted DNS to managed laptops and phones. Use MDM such as Microsoft Intune or Jamf to install Umbrella's roaming client or NextDNS DoH/DoT profiles. Confirm that VPN and split-DNS rules still allow access to internal resources. On business firewalls, consider limiting outbound DNS on ports 53 and 853 to approved resolvers, allowing for documented exceptions.",
+          "Ingest DNS logs into your monitoring system. Export Umbrella logs through its Amazon S3 log-management integration, or poll the NextDNS API on a schedule and forward blocked events to your SIEM or a chat webhook. Restrict log access and set a retention period that matches your security and privacy needs."
+        ],
+        "loggingAndVerification": [
+          "Verify on each type of device: open your provider's status or test page (for NextDNS, https://test.nextdns.io/; for Quad9, follow the verification guidance on quad9.net), and confirm that the expected resolver and policy are active.",
+          "Flush DNS caches after changing settings, or disconnect and reconnect the device. If a normal website loads, also check that a query appears in the provider's logs when logging is enabled. Use only the provider's own harmless test domain to verify blocking.",
+          "Repeat the check on a laptop or phone using mobile data or another external network to confirm off-network protection.",
+          "Watch for repeated blocked queries at regular intervals, bursts of lookups for random-looking domains, or one device contacting many newly registered domains. These can indicate malware or a compromised device.",
+          "Investigate by identifying the device and process responsible. If compromise is suspected, disconnect the device from the network, run an endpoint scan, and reset credentials used on that device from a known-clean device.",
+          "Review false positives and allowlist entries regularly. Remove blocklist exceptions that are no longer needed, and set an alert if log delivery stops."
+        ]
+      },
+      "suggestedPrompt": "Help me plan and roll out protective DNS filtering for my setup. My router or firewall (make and model): [router]. Devices and operating systems, including phones used away from home: [devices]. Home or business, and number of users or sites: [home/business]. Budget and preferred provider: [Cisco Umbrella/OpenDNS, NextDNS, Quad9, or unsure]. VPN, internal domains, and device management tools: [details or none]. Current logging or monitoring tools: [SIEM, router logs, Slack, or none].\n\nFirst ask me any essential questions. Then recommend a provider and compare the trade-offs for my setup. Give me exact setup steps to enable malware, phishing, newly registered domain, and cryptojacking protection where supported; cover the whole network through the router or DHCP for IPv4 and IPv6; and deploy encrypted DoH/DoT to laptops and phones for off-network protection. Include how to collect and review DNS logs, which blocked-query patterns should trigger an investigation, how to handle false positives without broadly weakening the policy, and how to verify the deployment and roll it back. Use current official documentation and flag anything my hardware or plan doesn't support. Don't ask me for passwords or API keys."
+    }
+  ]
+}
