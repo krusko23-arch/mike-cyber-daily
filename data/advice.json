@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "lastCheckedAt": "2026-12-30T20:08:38.733Z",
-    "lastUpdatedAt": "2026-12-30T20:08:38.733Z",
+    "lastCheckedAt": "2026-12-31T20:35:13.079Z",
+    "lastUpdatedAt": "2026-12-31T20:35:13.079Z",
     "sourceHandle": "mlosap",
     "sourceUserId": "158848552",
     "introPostUrl": "https://x.com/mlosap/status/2137968822795550999"
@@ -179,6 +179,117 @@
         ]
       },
       "suggestedPrompt": "Help me secure email for my domain using SPF, DKIM, and DMARC. My domain: [domain]. Email provider: [Microsoft 365, Google Workspace, or other]. DNS provider: [provider]. Services that send email using this domain: [services]. Subdomains and unused domains I own: [list]. Current SPF records: [paste public records or unknown]. Current DMARC record: [paste public record or unknown]. DKIM status: [enabled, disabled, or unknown]. Address where I want to receive DMARC reports: [email address].\n\nFirst ask me any essential questions. Check current official documentation for my providers. Show the proposed DNS changes and flag anything that could be a duplicate SPF record or exceed SPF's 10-DNS-lookup limit. Give me a staged rollout starting with SPF ~all and DMARC p=none, explain how to read the aggregate reports, and tell me when it is safe to move to SPF -all and DMARC p=reject; sp=reject. Include how to test each sender and how to roll back. Don't ask me for passwords or private keys."
+    },
+    {
+      "day": 3,
+      "date": "2026-12-31",
+      "postedAt": "2026-12-31T17:08:00.000Z",
+      "postId": "2138683603164995689",
+      "postUrl": "https://x.com/mlosap/status/2138683603164995689",
+      "authorId": "158848552",
+      "title": "Block Web Ads and Malvertising",
+      "tags": [
+        "Malvertising",
+        "Ad blocking",
+        "DNS filtering",
+        "Browser security",
+        "Malware",
+        "Software supply chain"
+      ],
+      "originalText": "Day 3 - Cybersecurity advice - Web Ads 🌶️\n\n1/2\n\nForeword: I think Google has done a lot of great things for the world. I've interviewed there previously, worked hand-in-hand with many of their engineers and have tons of respect for the people who work there. I'm not an ad expert but there's a real problem here, and Google is uniquely positioned to fix it with some of the smartest people on the planet - or at minimum, to stop taking away our ability to fix it ourselves.\n\nInterested? Read on...\n\nFirst, WHY web ads are a SECURITY problem. Then, why I'm pointing at Google specifically.\n\nFact: Cyber threat actors buy ads on the same platforms legit companies use, and they use them to push malware at the exact people they want to hit. We call this \"malvertising\" (cute name, right?).\n\nOne example says it all: Binance.\n\nOn Oct 29, attackers drained about $6.3 billion from Binance. It's the largest crypto theft in history, more than 4x the Bybit hack. The FBI attributes it to TraderTraitor, a North Korean group. North Korea uses stolen crypto to fund its weapons programs.\n\nBinance's post mortem says the campaign started in June. A wallet DevOps engineer searched a search engine for a popular AI coding tool and installed a tampered Homebrew download. According to Reuters, the malicious version was placed in an ad, so it showed up above the real one. Binance caught it and replaced the laptop, but the attacker had already learned who worked on the wallet team. Months later, they used that knowledge to come back through a fake job interview, and on Oct 29 the money was gone.\n\nThink about that. A few bucks of ad spend got a nation-state attacker its first look inside the world's biggest crypto exchange.\n\nAnd here's the clever part of abusing ad networks: targeting. The same tools that let a shoe company reach runners let an attacker reach developers searching for dev tools.\n\nThis happens ALL THE TIME for everything under the sun. For example, fake Homebrew ads have been documented over and over, and Homebrew's maintainer has been publicly asking Google to fix it for years. \nhttps://t.co/hqmzEze5I4\nhttps://t.co/L13FHgBjhe\n\nSo we've established the problem: search engines sell ads, some of those ads are malware, and they get served to the people most worth hacking.\n\nNow, why it's worse than it sounds:\n\nChrome is roughly 70% of browser usage worldwide (StatCounter, Nov 2026).\n\nChrome killed Manifest V2, the extension system that real ad blockers like uBlock Origin were built on. It was disabled in 2025, and Google pulled the extensions from the Chrome Web Store this August. What's left on Chrome is a weaker version.\n\nThere's no ad-free Google Search. Google already sells an ad-free YouTube. If you search with Google, you get ads.\n\nSo let's spell it out. Google runs the dominant browser. It makes money when you click ads. It took away the strongest ad blockers from the average person. And its ad screening keeps letting malware through, including an ad that reportedly helped open the door on the biggest crypto heist ever, for a nation-state adversary. \n\nOh and when Binance got hit, they brought in Mandiant for the investigation (owned by Google). To be fair, they're one of the best IR firms but you get the idea...\n\nYes, you can switch browsers. That's not the point. You don't get to create the situation, profit from it in all the ways, and face no consequences when it goes sideways. Where's the irate Senators demanding answers? Why aren't we pushing ad platforms to actually know their customer? Who is working to solve this problem for good and how? This isn't a hypothetical problem - THIS IS A HUGE F**KING PROBLEM! \n\n1/2\n\n---\n\n2/2\nOK, so ads are a security problem. What do we do?\n\n1) Demand accountability. Google (and others): you built this, you own the fix. Tell the public how you're going to eliminate this class of problem.\n\n2) Short of that, Google - let developers build real ad blockers for the most popular browser in the world again. I get that it cuts against your business model, so see option 1 - kill the problem at the source.\n\n3) You, the average joe or enterprise network operator: get something like NextDNS on your phone, computer, network and block ads at the DNS layer (see the Day 1 post on DNS filtering). For your home network, you can also check out Pi-hole (https://t.co/DMUovvGg0a). Cloudflare Warp is also an option to configure for adblocking. Enterprise firewalls usually have an ad-blocking category built-in as well. \n\n4) Switch browsers either personally or in your enterprise. Island browser has a native ad-blocker and I'm sure there are other options out there as well. \n\nAll of these are more work than installing a Chrome extension and getting on with your life - which is exactly the point. \n\nSo Day 3 Cyber advice - Ads are not only annoying but can be bad... VERY BAD and for a cybersecurity reason - you should be taking every attempt at blocking them you can because if even a \"sophisticated tech dude\" can fall for the malicious ad and install malware, the rest of the world probably doesn't stand a chance.",
+      "implementation": {
+        "whyItMatters": "Malvertising uses paid ads to target people who are searching for software, support, or a login page, and malicious ads can also appear on otherwise legitimate websites. A sponsored result near the top of a search is not proof that the download or site is genuine. Combining DNS filtering with browser-based ad blocking reduces exposure, but no blocker catches everything. DNS filtering also can't reliably separate ads from content when both come from the same domain, including many sponsored search results. Bookmark official sites and download software only from trusted sources.",
+        "tools": [
+          {
+            "name": "NextDNS",
+            "bestFor": "Individuals, households, and phones or laptops used away from home",
+            "url": "https://nextdns.io/",
+            "description": "A hosted filtering DNS service that blocks known advertising, tracking, phishing, and malware domains across browsers and apps. It builds on the DNS filtering setup from Day 1.",
+            "details": [
+              "In the Privacy tab, add a general ad and tracker blocklist such as NextDNS Ads & Trackers Blocklist. Keep malware and phishing protection enabled in the Security tab.",
+              "Configure it on your router for the whole home network, and use the device apps or encrypted DNS profiles, such as Android Private DNS, to keep protection on away from home.",
+              "If a trusted site breaks, check the logs and allow only the specific domain it needs."
+            ]
+          },
+          {
+            "name": "Pi-hole",
+            "bestFor": "Home networks whose owners want a self-hosted DNS filter",
+            "url": "https://pi-hole.net/",
+            "description": "A free, open-source DNS filter that runs on a Raspberry Pi, another Linux computer, or Docker. Set your router or DHCP server to use it, and it blocks advertising and tracking domains for devices on that network.",
+            "details": [
+              "Give the Pi-hole host a static or reserved local IP address and configure both IPv4 and IPv6 DNS. If it goes offline, devices depending on it may lose DNS resolution.",
+              "Update Pi-hole regularly, keep its blocklists updated, and use the query log to investigate problems. Don't expose its DNS or admin ports to the internet.",
+              "It protects devices only while they use your network, unless you connect back through a VPN. Pair it with a browser blocker or a filtering DNS profile on mobile devices."
+            ]
+          },
+          {
+            "name": "Cloudflare WARP / Zero Trust",
+            "bestFor": "Teams that want centrally managed filtering for remote and office devices",
+            "url": "https://one.one.one.one/",
+            "description": "The standard consumer WARP app encrypts traffic but does not block ads by default. To block ads, enroll devices in Cloudflare Zero Trust (Cloudflare One) and create blocking policies in Cloudflare Gateway.",
+            "details": [
+              "Create a Gateway DNS policy that blocks the Ads content category, along with malware and phishing security categories, and enable it for enrolled devices.",
+              "Use a WARP client mode that sends DNS traffic to Gateway, such as Gateway with WARP. Check device registration and Gateway DNS logs after deploying.",
+              "Cloudflare's 1.1.1.1 for Families blocks malware and, optionally, adult content, but it is not an ad blocker."
+            ]
+          },
+          {
+            "name": "Island Enterprise Browser",
+            "bestFor": "Businesses that want a centrally managed browser with built-in ad blocking",
+            "url": "https://www.island.io/",
+            "description": "An enterprise browser with native ad blocking and centralized controls for browsing, extensions, and downloads.",
+            "details": [
+              "Configure ad-blocking policies in the Island admin console and apply them to managed users.",
+              "Pilot it with critical business applications before rolling it out, and test any site-specific exceptions. Check licensing and supported platforms with Island."
+            ]
+          },
+          {
+            "name": "Firefox + uBlock Origin",
+            "bestFor": "Individuals who want detailed, free ad and tracker blocking",
+            "url": "https://github.com/gorhill/uBlock",
+            "description": "Firefox for desktop and Android supports the full version of uBlock Origin, which blocks ads and trackers and hides leftover ad elements on pages. Firefox on iPhone and iPad does not support these extensions, so DNS filtering can help protect those devices.",
+            "details": [
+              "Install uBlock Origin from Firefox Add-ons and confirm the developer is Raymond Hill. Leave the default filter lists enabled and updating automatically.",
+              "If a trusted site breaks, pause blocking only for that site or add a narrow exception.",
+              "Current Chrome no longer supports the full uBlock Origin. uBlock Origin Lite is a separate, more limited extension for Chrome and other Chromium browsers."
+            ]
+          },
+          {
+            "name": "Brave",
+            "bestFor": "People who want built-in ad blocking with little setup",
+            "url": "https://brave.com/",
+            "description": "A free Chromium-based browser for desktop and mobile. Brave Shields blocks many ads and trackers by default, so no separate extension is needed.",
+            "details": [
+              "Download Brave only from its official website or your device's app store, and check that Shields is enabled.",
+              "If a trusted site doesn't work, adjust Shields for that site rather than turning protection off everywhere. Businesses can manage Brave policies using browser management tools."
+            ]
+          }
+        ],
+        "homeSteps": [
+          "Choose one DNS filter. NextDNS is a simple hosted option; Pi-hole suits you if you want to run your own. Save your current DNS settings, enable ad and tracker blocking along with malware and phishing protection, and apply it to your router and to phones and laptops used away from home.",
+          "Add browser-level blocking as well. Use Firefox with uBlock Origin on a computer or Android device, or use Brave with Shields enabled. Remove extensions you don't recognize or no longer need.",
+          "Don't download software from sponsored search results. Type the official address yourself or use a bookmark, and check the domain carefully before installing anything. Homebrew, for example, is at brew.sh.",
+          "Bookmark banking, email, and other sensitive login pages. If an ad, pop-up, or unexpected job offer asks you to install software, run a command, or call a support number, close it and verify the request through a channel you already trust.",
+          "Keep your browser, operating system, and extensions updated. If a trusted website breaks because of blocking, add a narrow exception for that site instead of disabling protection completely."
+        ],
+        "businessSteps": [
+          "Enable blocking of advertising categories at the DNS layer or on the enterprise firewall, alongside malware and phishing protection. Pilot the policy with a small group, document approved exceptions, and then roll it out to all sites and remote devices.",
+          "Deploy ad blocking to managed browsers through MDM or browser policies. Force-install an approved blocker, use a browser with built-in blocking such as Island or Brave, and restrict which other extensions employees can install.",
+          "Make approved software easy to find. Provide a managed software portal and distribute bookmarks for developer tools, banks, and internal applications. Limit local administrator rights and consider allowing only approved software on developer and administrator machines.",
+          "Train staff, including developers and IT administrators, to skip sponsored results when downloading software or signing in. Remind them that an HTTPS padlock doesn't prove a site is legitimate, and that unexpected recruiters or interviewers should never require them to install untrusted software or run commands.",
+          "Treat a suspected malicious download as a full incident. Disconnect the device, investigate what data and credentials were exposed, rotate affected credentials and revoke sessions, and monitor for follow-up attacks after replacing the device.",
+          "Report malicious ads, especially ads impersonating your organization or its software, to the advertising platform. Keep a record of the reported ad and warn users if your organization's name is being impersonated."
+        ],
+        "loggingAndVerification": [
+          "Visit a few ordinary news or content websites and confirm that ads are blocked and the pages themselves still work. Check the DNS provider's dashboard or query log to confirm that ad and tracker domains are being blocked.",
+          "For NextDNS, open https://test.nextdns.io/ to confirm the expected configuration is active. For Pi-hole and Cloudflare Gateway, confirm that queries from each type of device appear in the corresponding logs.",
+          "Check both on-network and off-network devices, including a phone on mobile data. If filtering appears inactive, look for a VPN or browser secure DNS setting that sends queries to another resolver.",
+          "Review DNS, firewall, and endpoint logs after rolling out changes. Look for false positives, repeated attempts to reach malicious domains, and unexpected software installations or newly installed browser extensions.",
+          "Set a monthly reminder to check that blocklists are updating, browser extensions are still enabled, and filtering devices are healthy. Remove allowlist exceptions that are no longer needed.",
+          "Give DNS and browsing logs a reasonable retention period and restrict access to them, since they can reveal personal browsing activity. Tell employees what is collected and why."
+        ]
+      },
+      "suggestedPrompt": "Help me protect against web ads and malvertising. Home or business, and number of users: [details]. Devices and operating systems: [devices]. Browsers currently used: [browsers]. Router or firewall: [make and model]. Current DNS filtering: [NextDNS, Pi-hole, Cloudflare, other, or none]. Device and browser management tools: [tools or none]. Websites and applications that must keep working: [list].\n\nFirst ask me any essential questions. Then recommend a combination of DNS filtering and browser-based ad blocking for my setup, explaining the trade-offs. Give me step-by-step instructions based on current official documentation, including protection for devices away from home, how to download software safely without relying on sponsored search results, and how to handle narrow exceptions when a trusted site breaks. Explain DNS filtering limitations, how to verify and log the setup, and how to roll it back. Link only to official download sources, and don't ask me for passwords or API keys."
     }
   ]
 }
