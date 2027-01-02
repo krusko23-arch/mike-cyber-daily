@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "lastCheckedAt": "2026-12-31T20:35:13.079Z",
-    "lastUpdatedAt": "2026-12-31T20:35:13.079Z",
+    "lastCheckedAt": "2027-01-02T01:29:12.306Z",
+    "lastUpdatedAt": "2027-01-02T01:29:12.306Z",
     "sourceHandle": "mlosap",
     "sourceUserId": "158848552",
     "introPostUrl": "https://x.com/mlosap/status/2137968822795550999"
@@ -290,6 +290,121 @@
         ]
       },
       "suggestedPrompt": "Help me protect against web ads and malvertising. Home or business, and number of users: [details]. Devices and operating systems: [devices]. Browsers currently used: [browsers]. Router or firewall: [make and model]. Current DNS filtering: [NextDNS, Pi-hole, Cloudflare, other, or none]. Device and browser management tools: [tools or none]. Websites and applications that must keep working: [list].\n\nFirst ask me any essential questions. Then recommend a combination of DNS filtering and browser-based ad blocking for my setup, explaining the trade-offs. Give me step-by-step instructions based on current official documentation, including protection for devices away from home, how to download software safely without relying on sponsored search results, and how to handle narrow exceptions when a trusted site breaks. Explain DNS filtering limitations, how to verify and log the setup, and how to roll it back. Link only to official download sources, and don't ask me for passwords or API keys."
+    },
+    {
+      "day": 4,
+      "date": "2027-01-01",
+      "postedAt": "2027-01-01T19:07:34.000Z",
+      "postId": "2139076080744976806",
+      "postUrl": "https://x.com/mlosap/status/2139076080744976806",
+      "authorId": "158848552",
+      "title": "Turn On Host-Based Firewalls Everywhere",
+      "tags": [
+        "Host-based firewall",
+        "Endpoint security",
+        "macOS",
+        "Windows",
+        "Lateral movement",
+        "Assume breach",
+        "EDR"
+      ],
+      "originalText": "Day 4 - Cybersecurity advice - Host-based firewalls 🧱\n\nQuick question: why does the computer where you do your banking, your finances and your email accept connections from ANYONE? There is no reason for that machine to have things like SSH, screen sharing or file sharing open to ANYONE on the coffee shop Wi-Fi. Your laptop is not a server - stop letting it act like one.\n\nToday's advice is split into two groups - personal and enterprise - because they're genuinely different. Stick around for the Mac part because it's got a bunch of \"gotchas\".\n\nFirst, the personal stuff. Deny all incoming network connections, period. \n\nMac (macOS 13 and later):\n\nSystem Settings > Network > Firewall > turn it ON\nClick Options\n\n- Turn on \"Block all incoming connections\"\n- Turn on \"Enable stealth mode\" - your Mac stops answering pings and probes so it's harder to even find\n- Turn OFF \"Automatically allow built-in software\" and \"Automatically allow downloaded signed software\"\n\nThen go to System Settings > General > Sharing and turn off everything you don't actively use - especially Remote Login (that's SSH), Screen Sharing, File Sharing and Remote Management\n\nWindows 11:\n\n1) Settings > Privacy & security > Windows Security > Firewall & network protection\n\n2) Make sure Domain, Private and Public networks all show the firewall ON\n\n3) Click Public network and check \"Blocks all incoming connections, including those in the list of allowed apps\"\n\n4) Make sure public Wi-Fi is actually treated as public. Windows labels every network you join as either Private (home - devices you trust) or Public (everywhere else), and Public gets the strict firewall rules from step 3. New networks default to Public, but if someone ever clicked Private on the hotel Wi-Fi, you're running relaxed rules there. Check it: Settings > Network & internet > Wi-Fi > click the network you're on > Network profile type should say Public for anything that isn't your house.\n\n5) Make sure Remote Desktop is OFF. Remote Desktop lets someone control your PC over the network, which means your PC is sitting there listening for them. It's off by default (and Windows Home can't even turn it on), but check anyway: Settings > System > Remote Desktop > Off.\n\nCredit where it's due - Microsoft gets something right here. Because Windows knows the difference between your home network and the airport, once a network is marked Public, \"lock it down on public Wi-Fi\" just happens automatically. The Mac doesn't know or care what network you're on...\n\nWhich brings me to the Mac problem.\n\nFact: the macOS firewall only answers ONE question - is this app allowed to accept incoming connections, yes or no? \n\nThat's it. \n\nYou can't tell it \"this app can listen on localhost but NOT on the network.\" \n\nYou can't say \"only allow this from my home network,\" or \"be strict at the airport and relaxed at home,\" or \"open this one port and not the rest.\"\n\nWhy does that matter? \n\nTons of developer tools and random helper apps listen on 0.0.0.0 (every network interface) instead of 127.0.0.1 (just your own machine). \n\nYou spin up a local dev server, get the \"Allow incoming connections?\" popup and click Allow because you just want localhost to work. Congrats - you just exposed that service to EVERY network you will ever join, hotel Wi-Fi included. \n\nThe firewall literally can't express \"localhost only.\" And if you allowed Python or Node once? You allowed every script that will ever run under them.\n\nOh and it's off by default. And when you turn it on, it auto-trusts signed software by default. \n\nYes, macOS has pf - a real packet filter - under the hood. It has no settings screen, it has no idea which app owns a connection, and nobody's average laptop is running a hand-tuned pf.conf.\n\nSo for personal Macs - block ALL incoming and make the whole question moot. If you're a developer, make your tools bind to 127.0.0.1. \n\nIf you want rules that change with the network, Little Snitch offers inbound/outbound firewall control and has profiles that switch automatically when you join a different one. \n\n1/2\n\n---\n\n2/2\n\nNow let's talk about why this matters even more than it sounds - assume breach.\n\nA firewall isn't just about strangers on the coffee shop Wi-Fi. \n\nIt's about what happens AFTER something on your network gets popped. \n\nAssume a machine on your network is already compromised - your kid's laptop, the smart TV, that one Windows box nobody patches. \n\nWhy should it get to bang on the open ports of every other machine on your network? It shouldn't.\n\nThat's how cyber threat actors move. \n\nThey land on one box and then go sideways, machine to machine, until they find the one with the good stuff. We call it lateral movement, and it's how a single phishing click turns into a company-wide ransomware event.\n\nThe single most important thing you can do to disrupt lateral movement is a host-based firewall on every machine you can possibly run one on. \n\nIf every endpoint refuses connections it doesn't need, the attacker's first foothold is a dead end instead of a launchpad. \n\nNow enterprise - different game.\n\nRemember LastPass? In 2022 attackers went after a senior DevOps engineer - one of only FOUR people at the company with access to the keys for LastPass's production backups. \n\nThey didn't break in through the corporate network. They went after his HOME computer, exploited a vulnerable media server app running on it (reportedly Plex) to get code execution, and dropped a keylogger. \n\nHe logged into the corporate password vault from that machine, they captured his master password right after he did MFA, and they walked out with the keys to customer vault backups in AWS.\n\nRead that again. \n\nA media server app listening on a personal machine became the door into one of the most sensitive environments at a password manager company. \n\nPersonal machine to work crown jewels in one hop.\n\nSo here's the enterprise rule - deny inbound is non-negotiable. Not \"best practice.\" Not \"on the roadmap.\" Non-negotiable. \n\nAt enterprise scale you may still need real rules for the stuff that has to work - management agents, remote support, internal services but it must be scoped by port, by remote IP and subnet, by direction, by network location.\n\nOn Mac, Apple's built-in firewall simply doesn't give you that granularity. So stop pretending your MDM \"firewall: on\" checkbox is a control - it isn't.\n\nUse the firewall in your EDR. \n\nCrowdStrike Falcon Firewall Management and SentinelOne Firewall Control both do real Mac rules - inbound and outbound, local and remote IP, port and network location. \n\nYou're likely already paying for the agent, so use the firewall. Write an explicit inbound deny for the stuff that should never be listening on an endpoint (SSH, SMB, RDP, VNC, dev server ports) and scope your allows to the management subnets that actually need them.\n\nOn Windows via MDM (Intune, GPO, whatever) - deploy your rules centrally and turn OFF local rule merging. If you don't, every user who clicks \"Allow\" on a popup and every installer that quietly adds a rule is writing your firewall policy for you. \n\nThis stuff is basic and it still gets missed all the time.\n\nSo Day 4 Cyber advice - turn on the host-based firewall on EVERY machine you can. Personal machines - block all incoming, stealth mode on, sharing off, nothing gets in. Mac folks - know that \"firewall on\" means a lot less than you think it does. Enterprises - default deny is non-negotiable, use your EDR firewall, write explicit denies and don't let end users override them. And assume breach - one compromised machine shouldn't get a free shot at everything else.\n\n2/2",
+      "implementation": {
+        "whyItMatters": "Laptops and desktops are not servers, yet many quietly accept incoming connections for file sharing, screen sharing, remote login, media servers, or developer tools. A host-based firewall that denies inbound connections stops strangers on shared Wi-Fi from reaching those services and, just as importantly, limits lateral movement: if one device on your network is compromised, it can't freely probe and attack every other machine. The 2022 LastPass breach, which reportedly started with a vulnerable media server app on an engineer's home computer, shows how a single listening service on a personal machine can become the path into highly sensitive systems. On Macs, the built-in firewall is off by default and can only allow or block incoming connections per app, so blocking all incoming connections is the simplest reliable setting for personal machines.",
+        "tools": [
+          {
+            "name": "macOS built-in firewall",
+            "bestFor": "Personal Macs",
+            "url": "https://support.apple.com/guide/mac-help/block-connections-to-your-mac-with-a-firewall-mh34041/mac",
+            "description": "Apple's per-app application firewall. It can block all incoming connections and enable stealth mode, but it cannot restrict by port, network, or localhost versus network.",
+            "details": [
+              "System Settings > Network > Firewall: turn it on, then click Options.",
+              "Turn on \"Block all incoming connections\" and \"Enable stealth mode\"; turn off automatic allowing of built-in and downloaded signed software.",
+              "Also turn off unused services in System Settings > General > Sharing, especially Remote Login, Screen Sharing, File Sharing, and Remote Management."
+            ]
+          },
+          {
+            "name": "Windows Defender Firewall",
+            "bestFor": "Windows PCs at home and in business",
+            "url": "https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/",
+            "description": "The built-in Windows firewall with separate Domain, Private, and Public profiles, so stricter rules apply automatically on untrusted networks.",
+            "details": [
+              "Settings > Privacy & security > Windows Security > Firewall & network protection: confirm all three profiles are on.",
+              "For the Public profile, enable blocking of all incoming connections, including allowed apps.",
+              "Check that every network that isn't your home is set to Public, and that Remote Desktop is off unless you truly need it."
+            ]
+          },
+          {
+            "name": "Little Snitch",
+            "bestFor": "Mac users who need per-network or more granular rules",
+            "url": "https://www.obdev.at/products/littlesnitch/",
+            "description": "A paid macOS firewall with inbound and outbound rules and profiles that can switch automatically when you join a different network.",
+            "details": [
+              "Useful for developers who need local services while staying strict on public networks.",
+              "Create a strict profile for untrusted networks and a home profile, and let it switch automatically.",
+              "Review rules periodically and remove broad allows you no longer need."
+            ]
+          },
+          {
+            "name": "LuLu (Objective-See)",
+            "bestFor": "Free outbound monitoring on Macs",
+            "url": "https://objective-see.org/products/lulu.html",
+            "description": "A free, open-source macOS firewall that alerts on and blocks unknown outbound connections. It does not replace inbound blocking.",
+            "details": [
+              "Use it alongside the built-in firewall: the macOS firewall handles inbound, LuLu handles outbound.",
+              "Outbound alerts can reveal unexpected apps or malware calling home."
+            ]
+          },
+          {
+            "name": "EDR firewall management (CrowdStrike Falcon Firewall Management, SentinelOne Firewall Control)",
+            "bestFor": "Businesses with Mac and Windows fleets already running an EDR agent",
+            "url": "https://www.crowdstrike.com/en-us/platform/endpoint-security/falcon-firewall-management/",
+            "description": "Centrally managed endpoint firewall rules inside the EDR agent, with inbound and outbound control by port, local and remote IP, and network location, including on Macs. SentinelOne's equivalent is Firewall Control (https://www.sentinelone.com/).",
+            "details": [
+              "Check whether your current EDR licence already includes the firewall module before buying anything new.",
+              "Write explicit inbound denies for SSH, SMB, RDP, VNC, and common dev-server ports on endpoints.",
+              "Scope any needed allows to the specific management subnets, ports, and network locations."
+            ]
+          },
+          {
+            "name": "Microsoft Intune endpoint security firewall policy",
+            "bestFor": "Businesses managing Windows with Intune or Group Policy",
+            "url": "https://learn.microsoft.com/en-us/intune/device-configuration/endpoint-security/firewall",
+            "description": "Centrally deploys Windows Firewall settings and rules across managed devices.",
+            "details": [
+              "Enable the firewall for Domain, Private, and Public profiles with default inbound block.",
+              "Turn off local rule merging so users and installers can't add their own inbound allow rules.",
+              "Deploy rules centrally and pilot on a small group before rolling out widely."
+            ]
+          }
+        ],
+        "homeSteps": [
+          "On every Mac, turn on the firewall, enable \"Block all incoming connections\" and stealth mode, and turn off automatic allowing of built-in and signed software.",
+          "On every Mac, go to System Settings > General > Sharing and turn off everything you don't actively use, especially Remote Login, Screen Sharing, File Sharing, and Remote Management.",
+          "On every Windows PC, confirm the firewall is on for Domain, Private, and Public networks, block all incoming connections on Public networks, and make sure Remote Desktop is off.",
+          "Check that only your home network is marked Private on Windows; hotel, café, airport, and work guest Wi-Fi should always be Public.",
+          "If you run developer tools or local servers, configure them to listen on 127.0.0.1 (localhost) instead of 0.0.0.0, and be careful clicking \"Allow\" on incoming-connection prompts, especially for Python, Node, or other interpreters.",
+          "Treat media servers, NAS apps, and other always-on services as higher risk: keep them updated, run them on a dedicated device where possible, and don't run them on the computer you use for banking or work.",
+          "Use Little Snitch if you need different rules at home versus on public networks, and consider LuLu for free outbound monitoring."
+        ],
+        "businessSteps": [
+          "Adopt default-deny inbound as a mandatory policy on every endpoint, not a roadmap item.",
+          "On Macs, don't rely on an MDM \"firewall on\" checkbox; use your EDR's firewall module (for example CrowdStrike Falcon Firewall Management or SentinelOne Firewall Control) for real port, IP, and network-location rules.",
+          "Write explicit inbound deny rules for services that should never listen on endpoints (SSH, SMB, RDP, VNC, and common dev-server ports), and scope required allows for management agents and remote support to specific subnets and ports.",
+          "On Windows, deploy firewall policy centrally through Intune or Group Policy and turn off local rule merging so user prompts and installers can't write your policy.",
+          "Address the home-computer risk for privileged staff: require managed, hardened devices for access to password vaults, production, and backups, and prohibit access from personal machines running media servers or other exposed services.",
+          "Plan for assume-breach: combine host firewalls with network segmentation so a single compromised device can't reach servers, backups, or admin systems directly."
+        ],
+        "loggingAndVerification": [
+          "On a Mac, confirm settings with `/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate --getblockall --getstealthmode`.",
+          "On Windows, run `Get-NetFirewallProfile | Select Name, Enabled, DefaultInboundAction, AllowLocalFirewallRules` in PowerShell to check every profile and whether local rule merging is off.",
+          "List what is listening: on Mac use `lsof -nP -iTCP -sTCP:LISTEN`; on Windows use `Get-NetTCPConnection -State Listen`. Investigate anything bound to 0.0.0.0 or :: that you didn't expect.",
+          "From another device on the same network, scan only your own machines (for example with Nmap) to confirm they don't answer on SSH, SMB, RDP, VNC, or dev-server ports.",
+          "In business, send EDR firewall events and Windows Firewall logs to your SIEM and alert on blocked inbound attempts between workstations, which can indicate lateral movement.",
+          "Review firewall policy, exceptions, and compliance reports monthly, and remove allow rules that are no longer needed."
+        ]
+      },
+      "suggestedPrompt": "Help me lock down incoming network connections with host-based firewalls. Home or business, and number of devices: [details]. Devices and operating systems: [e.g. macOS version, Windows 11 Home/Pro]. Management tools: [Intune, Jamf, Group Policy, EDR such as CrowdStrike or SentinelOne, or none]. Services or apps that genuinely need to accept incoming connections: [list, e.g. remote support, media server, dev tools]. Networks I use: [home, office, public Wi-Fi, travel].\n\nFirst ask me any essential questions. Then give me step-by-step instructions, based on current official documentation, to enable the firewall on each device with default-deny inbound, turn on stealth mode and turn off unneeded sharing on Macs, make sure public networks use the Public profile and Remote Desktop is off on Windows, and make developer tools listen only on localhost. For business, explain how to deploy centrally managed firewall rules, disable local rule merging, write explicit denies for SSH, SMB, RDP, VNC and dev ports, and scope any allows by port, subnet and network location. Include commands to verify the settings, list listening ports, test from another device, and roll back. Don't ask me for passwords or API keys."
     }
   ]
 }
